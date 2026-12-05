@@ -15,7 +15,17 @@ const AddPlayerForm = (props) => {
     >
       <div>
         <TextField
-        select
+          required
+          name="name"
+          label="Name"
+          slotProps={{ inputLabel: { shrink: true } }}
+          onChange={(event) => props.change(event)}
+        />
+      </div>
+
+      <div>
+        <TextField
+          select
           required
           name="position"
           label="Position"

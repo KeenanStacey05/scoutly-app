@@ -1,7 +1,7 @@
 import Player from '../components/Player';
 import AddPlayerForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getPlayers, addPlayer, deletePlayer, updatePlayer } from "../api/scoutly-api";
+import { getPlayers, addPlayer, deletePlayer} from "../api/scoutly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -16,20 +16,15 @@ function PlayersPage() {
   }, []);
 
   const [formState, setFormState] = useState({
-    title: "",
-    description: "",
-    deadline: "",
-    priority: "Low"
+    name: "",
+    position: "",
+    team: "",
+    rating: "",
+    age: ""
   });
 
   //console.log(formState);
 
-  const doneHandler = (playerIndex) => {
-    const players = [...playerState.players];
-    players[playerIndex].done = !players[playerIndex].done;
-    updatePlayer(players[playerIndex]);
-    setPlayerState({ players });
-  }
 
   const deleteHandler = (playerIndex) => {
     const players = [...playerState.players];
@@ -43,17 +38,20 @@ function PlayersPage() {
     let form = { ...formState };
 
     switch (event.target.name) {
-      case "title":
-        form.title = event.target.value;
+      case "name":
+        form.name = event.target.value;
         break;
-      case "description":
-        form.description = event.target.value;
+      case "position":
+        form.position = event.target.value;
         break;
-      case "deadline":
-        form.deadline = event.target.value;
+      case "team":
+        form.team = event.target.value;
         break;
-      case "priority":
-        form.priority = event.target.value;
+      case "rating":
+        form.rating = event.target.value;
+        break;
+      case "age":
+        form.age = event.target.value;
         break;
       default:
         form = formState;
@@ -65,7 +63,9 @@ function PlayersPage() {
     event.preventDefault();
     const players = playerState.players ? [...playerState.players] : [];
     const form = { ...formState };
-    const newPlayer = await addPlayer(form);
+    if (form.rating === "") delete form.rating;
+    if (form.age === "") delete form.age;
+   const newPlayer = await addPlayer(form);
     players.push(newPlayer);
     setPlayerState({ players });
   }
@@ -83,13 +83,12 @@ function PlayersPage() {
         >
           {playerState.players.map((player, index) => (
             <Player
-              title={player.title}
-              description={player.description}
-              deadline={player.deadline}
-              done={player.done}
-              priority={player.priority}
+              name={player.name}
+              position={player.position}
+              team={player.team}
+              rating={player.rating}
+              age={player.age}
               key={player._id}
-              markDone={() => doneHandler(index)}
               deletePlayer={() => deleteHandler(index)}
             />
           ))}
@@ -112,6 +111,7 @@ function PlayersPage() {
           <AddPlayerForm
             submit={formSubmitHandler}
             change={formChangeHandler}
+            position={formState.position}
           />
         </Grid>
       </Container>
