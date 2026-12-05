@@ -27,7 +27,7 @@ app.use(express.static('public'));
 
 app.use(express.json());
 
-app.use('/api/players', authenticate, PlayersRouter);
+app.use('/api/players', authenticate, playersRouter);
 
 app.use('/api/users', usersRouter);
 

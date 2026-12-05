@@ -2,12 +2,12 @@ import mongoose from 'mongoose';
 
 const Schema = mongoose.Schema;
 
-const Playerschema = new Schema({
-  title:  { type: String, required: true },
-  description:  String ,
-  deadline: Date,
-  done: Boolean,
-  priority: {type: String, enum: ["Low","Medium","High"], required: true },
+const PlayerSchema = new Schema({
+  name:  { type: String, required: true },
+  position:  String ,
+  team: String ,
+  rating: Number,
+  age: Number,
   created_at: Date,
   updated_at: Date,
   userId: {
@@ -17,10 +17,6 @@ const Playerschema = new Schema({
 
 });
 
-const dateValidator = (date) => {
-  return date > new Date();
-}
-Playerschema.path("deadline").validate(dateValidator);
 
 
-export default mongoose.model('Player', Playerschema);
+export default mongoose.model('Player', PlayerSchema);
