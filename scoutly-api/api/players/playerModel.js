@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const Schema = mongoose.Schema;
 
-const TaskSchema = new Schema({
+const Playerschema = new Schema({
   title:  { type: String, required: true },
   description:  String ,
   deadline: Date,
@@ -20,7 +20,7 @@ const TaskSchema = new Schema({
 const dateValidator = (date) => {
   return date > new Date();
 }
-TaskSchema.path("deadline").validate(dateValidator);
+Playerschema.path("deadline").validate(dateValidator);
 
 
-export default mongoose.model('Task', TaskSchema);
+export default mongoose.model('Player', Playerschema);
