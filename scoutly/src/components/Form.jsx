@@ -1,7 +1,9 @@
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
+import MenuItem from "@mui/material/MenuItem";
 
+const positions = ["Forward", "Midfielder", "Defender", "Goalkeeper"];
 const AddPlayerForm = (props) => {
   return (
     <Box
@@ -13,10 +15,25 @@ const AddPlayerForm = (props) => {
     >
       <div>
         <TextField
+        select
           required
-          id="outlined-required"
-          name="title"
-          label="Player Title"
+          name="position"
+          label="Position"
+          slotProps={{ inputLabel: { shrink: true } }}
+          onChange={(event) => props.change(event)}
+        >
+          {positions.map((position) => (
+            <MenuItem key={position} value={position}>
+              {position}
+            </MenuItem>
+          ))}
+        </TextField>
+      </div>
+
+      <div>
+        <TextField
+          name="team"
+          label="Team"
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         />
@@ -24,23 +41,20 @@ const AddPlayerForm = (props) => {
 
       <div>
         <TextField
-          required
-          name="deadline"
-          label="Deadline"
+          name="rating"
+          label="Player Rating (1-10)"
+          type="number"
           slotProps={{ inputLabel: { shrink: true } }}
-          type="date"
           onChange={(event) => props.change(event)}
         />
       </div>
 
       <div>
         <TextField
-          name="description"
-          id="outlined-multiline-static"
-          label="Player Details"
+          name="age"
+          label="Age"
+          type="number"
           slotProps={{ inputLabel: { shrink: true } }}
-          multiline
-          rows={4}
           onChange={(event) => props.change(event)}
         />
       </div>
