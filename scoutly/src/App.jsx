@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import LoginPage from "./pages/loginPage";
 import SignupPage from "./pages/signupPage";
-import TasksPage from "./pages/tasksPage";
+import PlayersPage from "./pages/playersPage";
 import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
@@ -30,7 +30,7 @@ const App = () => {
                 borderRadius: '4px'
               }}
             >
-              Tasky
+              scoutly
             </Typography>
           </Container>
         </Header>
@@ -40,7 +40,7 @@ const App = () => {
           <Route path="/signup" element={< SignupPage />} />
           <Route path="/profile" element={< ProfilePage />} />
           <Route element={<ProtectedRoutes />}>
-            <Route path="/tasks" element={< TasksPage />} />
+            <Route path="/players" element={< PlayersPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>

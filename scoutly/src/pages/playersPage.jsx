@@ -1,17 +1,17 @@
-import Task from '../components/Task';
-import AddTaskForm from '../components/Form';
+import Player from '../components/Player';
+import AddPlayerForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
+import { getPlayers, addPlayer, deletePlayer, updatePlayer } from "../api/scoutly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
-function TasksPage() {
+function PlayersPage() {
 
-  const [taskState, setTaskState] = useState({ tasks: [] });
+  const [playerState, setPlayerState] = useState({ players: [] });
 
   useEffect(() => {
-    getTasks().then(tasks => {
-      setTaskState({ tasks: tasks });
+    getPlayers().then(players => {
+      setPlayerState({ players: players });
     });
   }, []);
 
@@ -24,19 +24,19 @@ function TasksPage() {
 
   //console.log(formState);
 
-  const doneHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    tasks[taskIndex].done = !tasks[taskIndex].done;
-    updateTask(tasks[taskIndex]);
-    setTaskState({ tasks });
+  const doneHandler = (playerIndex) => {
+    const players = [...playerState.players];
+    players[playerIndex].done = !players[playerIndex].done;
+    updatePlayer(players[playerIndex]);
+    setPlayerState({ players });
   }
 
-  const deleteHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    const id = tasks[taskIndex]._id;
-    tasks.splice(taskIndex, 1);
-    deleteTask(id);
-    setTaskState({ tasks });
+  const deleteHandler = (playerIndex) => {
+    const players = [...playerState.players];
+    const id = players[playerIndex]._id;
+    players.splice(playerIndex, 1);
+    deletePlayer(id);
+    setPlayerState({ players });
   }
 
   const formChangeHandler = (event) => {
@@ -63,16 +63,16 @@ function TasksPage() {
 
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const tasks = taskState.tasks ? [...taskState.tasks] : [];
+    const players = playerState.players ? [...playerState.players] : [];
     const form = { ...formState };
-    const newTask = await addTask(form);
-    tasks.push(newTask);
-    setTaskState({ tasks });
+    const newPlayer = await addPlayer(form);
+    players.push(newPlayer);
+    setPlayerState({ players });
   }
 
   return (
     <>
-      {/* Task Card Grid */}
+      {/* Player Card Grid */}
       <Container maxWidth="md" component="main">
         <Grid
           container
@@ -81,23 +81,23 @@ function TasksPage() {
             justifyContent: "center"
           }}
         >
-          {taskState.tasks.map((task, index) => (
-            <Task
-              title={task.title}
-              description={task.description}
-              deadline={task.deadline}
-              done={task.done}
-              priority={task.priority}
-              key={task._id}
+          {playerState.players.map((player, index) => (
+            <Player
+              title={player.title}
+              description={player.description}
+              deadline={player.deadline}
+              done={player.done}
+              priority={player.priority}
+              key={player._id}
               markDone={() => doneHandler(index)}
-              deleteTask={() => deleteHandler(index)}
+              deletePlayer={() => deleteHandler(index)}
             />
           ))}
         </Grid>
       </Container>
-      {/* End Task Card Grid */}
+      {/* End Player Card Grid */}
 
-      {/* Footer - Add Task Form */}
+      {/* Footer - Add Player Form */}
       <Container
         component="footer"
         sx={{
@@ -109,7 +109,7 @@ function TasksPage() {
         <Grid container sx={{
           justifyContent: "center"
         }}>
-          <AddTaskForm
+          <AddPlayerForm
             submit={formSubmitHandler}
             change={formChangeHandler}
           />
@@ -121,4 +121,4 @@ function TasksPage() {
   );
 }
 
-export default TasksPage;
+export default PlayersPage;

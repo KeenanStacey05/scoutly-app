@@ -10,7 +10,7 @@ import DoneIcon from "@mui/icons-material/Done";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Chip from "@mui/material/Chip";
 
-const Task = (props) => {
+const Player = (props) => {
   const priorityColor = () => {
     switch (props.priority) {
       case "Low":
@@ -105,7 +105,7 @@ const Task = (props) => {
             size="small"
             color="error"
             startIcon={<DeleteIcon />}
-            onClick={props.deleteTask}
+            onClick={props.deletePlayer}
             sx={{ borderRadius: 5, textTransform: "none" }}
           >
             Delete
@@ -116,4 +116,4 @@ const Task = (props) => {
   );
 };
 
-export default Task;
+export default Player;
