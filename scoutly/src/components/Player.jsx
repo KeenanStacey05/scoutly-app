@@ -6,24 +6,10 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import DoneIcon from "@mui/icons-material/Done";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Chip from "@mui/material/Chip";
 
 const Player = (props) => {
-  const priorityColor = () => {
-    switch (props.priority) {
-      case "Low":
-        return "green";
-      case "Medium":
-        return "yellow";
-      case "High":
-        return "red";
-      default:
-        return "lightgrey";
-    }
-  };
-
   return (
     <Grid key={props.id} size={{ xs: 12, sm: 6, md: 4 }}>
       <Card
@@ -37,7 +23,7 @@ const Player = (props) => {
         }}
       >
         <CardHeader
-          title={props.title}
+          title={props.name}
           sx={{
             backgroundColor: "white",
             borderRadius: "3px",
@@ -61,16 +47,17 @@ const Player = (props) => {
             }}
           >
             <Chip
-              label={props.done ? "Completed" : "In Progress"}
-              color={props.done ? "success" : "warning"}
+              label={props.position}
+              color="primary"
               size="small"
               variant="outlined"
-              icon={props.done ? <DoneIcon /> : undefined}
               sx={{ mb: 1, fontWeight: 600 }}
             />
-            <Typography component="p" variant="subtitle2" color="text.primary">
-              Due: {props.deadline}
-            </Typography>
+            {props.team && (
+              <Typography variant="subtitle2" color="text.primary">
+                {props.team}
+              </Typography>
+            )}
           </Box>
 
           <Typography
@@ -79,7 +66,7 @@ const Player = (props) => {
             align="center"
             sx={{ fontStyle: "italic" }}
           >
-            {props.description}
+            Player Rating: {props.rating} | Age: {props.age}
           </Typography>
         </CardContent>
 
@@ -89,17 +76,7 @@ const Player = (props) => {
             padding: "20px",
           }}
         >
-          <Button
-            variant="contained"
-            size="small"
-            color="success"
-            startIcon={<DoneIcon />}
-            onClick={props.markDone}
-            sx={{ borderRadius: 5, textTransform: "none" }}
-          >
-            Done
-          </Button>
-
+      
           <Button
             variant="contained"
             size="small"
