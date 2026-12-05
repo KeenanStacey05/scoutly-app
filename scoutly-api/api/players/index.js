@@ -1,5 +1,5 @@
 import express from 'express';
-import Player from './PlayerModel';
+import Player from './playerModel';
 import asyncHandler from 'express-async-handler';
 const router = express.Router(); // eslint-disable-line
 
@@ -7,8 +7,8 @@ const router = express.Router(); // eslint-disable-line
 // Get a user's Players
 router.get('/', async (req, res) => {
     console.log(req.user);
-    const Players = await Player.find({ userId: `${req.user._id}`});
-    res.status(200).json(Players);
+    const players = await Player.find({ userId: `${req.user._id}`});
+    res.status(200).json(players);
 });
 
 
@@ -16,8 +16,8 @@ router.get('/', async (req, res) => {
 router.post('/', asyncHandler(async (req, res) => {
     const newPlayer = req.body;
     newPlayer.userId = req.user._id;
-    const Player = await Player(newPlayer).save();
-    res.status(201).json(Player);
+    const player = await Player(newPlayer).save();
+    res.status(201).json(player);
 }));
 
 
@@ -46,8 +46,8 @@ router.delete('/:id', async (req, res) => {
 });
 
 router.get('/user/:uid', async (req, res) => {
-    const Players = await Player.find({ userId: `${req.params.uid}`});
-    res.status(200).json(Players);
+    const players = await Player.find({ userId: `${req.params.uid}`});
+    res.status(200).json(players);
 });
 
 export default router;

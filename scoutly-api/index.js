@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import express from 'express';
-import PlayersRouter from './api/Players';
+import playersRouter from './api/Players';
 import './db';
 import cors from 'cors';
 import usersRouter from './api/users';
@@ -27,7 +27,7 @@ app.use(express.static('public'));
 
 app.use(express.json());
 
-app.use('/api/Players', authenticate, PlayersRouter);
+app.use('/api/players', authenticate, PlayersRouter);
 
 app.use('/api/users', usersRouter);
 
