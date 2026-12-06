@@ -1,7 +1,7 @@
 import Player from '../components/Player';
 import AddPlayerForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getPlayers, addPlayer, deletePlayer} from "../api/scoutly-api";
+import { getPlayers, addPlayer, deletePlayer, updatePlayer} from "../api/scoutly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -79,10 +79,23 @@ function PlayersPage() {
     const form = { ...formState };
     if (form.rating === "") delete form.rating;
     if (form.age === "") delete form.age;
+
+    if (editingId) {
+      const updated = { ...form, _id: editingId };
+      await updatePlayer(updated);
+      setPlayerState({
+        players: players.map((player) => player._id === editingId ? updated : player)
+      });
+      setEditingId(null);
+      } else {
    const newPlayer = await addPlayer(form);
     players.push(newPlayer);
     setPlayerState({ players });
   }
+
+  setFormState({ name: "", position: "", team: "", rating: "", age: "" });
+
+}
 
   return (
     <>
