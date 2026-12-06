@@ -23,6 +23,8 @@ function PlayersPage() {
     age: ""
   });
 
+  const [editingId, setEditingId] = useState(null);
+
   //console.log(formState);
 
 
@@ -32,6 +34,18 @@ function PlayersPage() {
     players.splice(playerIndex, 1);
     deletePlayer(id);
     setPlayerState({ players });
+  }
+
+  const editHandler = (playerIndex) => {
+    const player = playerState.players[playerIndex];
+    setFormState({
+      name: player.name,
+      position: player.position,
+      team: player.team,
+      rating: player.rating ?? "",
+      age: player.age ?? ""
+    });
+    setEditingId(player._id);
   }
 
   const formChangeHandler = (event) => {
@@ -89,6 +103,7 @@ function PlayersPage() {
               rating={player.rating}
               age={player.age}
               key={player._id}
+              editPlayer={() => editHandler(index)}
               deletePlayer={() => deleteHandler(index)}
             />
           ))}
@@ -116,6 +131,7 @@ function PlayersPage() {
             team={formState.team}
             rating={formState.rating}
             age={formState.age}
+            editing={editingId !== null}
           />
         </Grid>
       </Container>
