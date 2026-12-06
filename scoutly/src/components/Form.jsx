@@ -18,6 +18,7 @@ const AddPlayerForm = (props) => {
           required
           name="name"
           label="Name"
+          value={props.name}
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         />
@@ -29,6 +30,7 @@ const AddPlayerForm = (props) => {
           required
           name="position"
           label="Position"
+          value={props.position}
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         >
@@ -44,6 +46,7 @@ const AddPlayerForm = (props) => {
         <TextField
           name="team"
           label="Team"
+          value={props.team}
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         />
@@ -54,6 +57,7 @@ const AddPlayerForm = (props) => {
           name="rating"
           label="Player Rating (1-10)"
           type="number"
+          value={props.rating}
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         />
@@ -64,6 +68,7 @@ const AddPlayerForm = (props) => {
           name="age"
           label="Age"
           type="number"
+          value={props.age}
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         />
@@ -80,7 +85,7 @@ const AddPlayerForm = (props) => {
             width: "95%",
           }}
         >
-          Add Player
+          {props.editing ? "Update Player" : "Add Player"}
         </Button>
       </div>
     </Box>

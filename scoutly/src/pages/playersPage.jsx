@@ -111,7 +111,11 @@ function PlayersPage() {
           <AddPlayerForm
             submit={formSubmitHandler}
             change={formChangeHandler}
+            name={formState.name}
             position={formState.position}
+            team={formState.team}
+            rating={formState.rating}
+            age={formState.age}
           />
         </Grid>
       </Container>
