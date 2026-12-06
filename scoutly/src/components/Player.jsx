@@ -76,6 +76,16 @@ const Player = (props) => {
             padding: "20px",
           }}
         >
+
+          <Button
+            variant="contained"
+            size="small"
+            color="primary"
+            onClick={props.editPlayer}
+            sx={{ borderRadius: 5, textTransform: "none" }}
+          >
+            Edit
+          </Button>
       
           <Button
             variant="contained"
