@@ -48,9 +48,4 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
-router.get('/user/:uid', async (req, res) => {
-    const players = await Player.find({ userId: `${req.params.uid}`});
-    res.status(200).json(players);
-});
-
 export default router;
