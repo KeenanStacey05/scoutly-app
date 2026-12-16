@@ -39,6 +39,7 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     const result = await Player.deleteOne({
         _id: req.params.id,
+        userId: req.user._id
     });
     if (result.deletedCount) {
         res.status(204).json();
