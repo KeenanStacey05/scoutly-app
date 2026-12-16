@@ -23,8 +23,10 @@ router.post('/', asyncHandler(async (req, res) => {
 
 router.put('/:id', async (req, res) => {
     if (req.body._id) delete req.body._id;
+    if (req.body.userId) delete req.body.userId;
     const result = await Player.updateOne({
         _id: req.params.id,
+        userId: req.user._id
     }, req.body);
     if (result.matchedCount) {
         res.status(200).json({ code:200, msg: 'Player Updated Successfully' });
