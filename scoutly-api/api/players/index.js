@@ -11,6 +11,19 @@ router.get('/', async (req, res) => {
     res.status(200).json(players);
 });
 
+// Get a Player by ID
+router.get('/:id', async (req, res) => {
+    const player = await Player.findOne({
+        _id: req.params.id,
+        userId: req.user._id
+    });
+    if (player) {
+        res.status(200).json(player);
+    } else {
+        res.status(404).json({ code: 404, msg: 'Unable to find Player' });
+    }
+});
+
 
 // create a Player
 router.post('/', asyncHandler(async (req, res) => {
