@@ -4,10 +4,11 @@ import { useState, useEffect } from 'react';
 import { getPlayers, addPlayer, deletePlayer, updatePlayer} from "../api/scoutly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
-
+import { useNavigate } from "react-router";
 function PlayersPage() {
 
   const [playerState, setPlayerState] = useState({ players: [] });
+  const navigate = useNavigate();
 
   useEffect(() => {
     getPlayers().then(players => {
@@ -116,6 +117,7 @@ function PlayersPage() {
               rating={player.rating}
               age={player.age}
               key={player._id}
+              viewPlayer={() => navigate(`/players/${player._id}`)}
               editPlayer={() => editHandler(index)}
               deletePlayer={() => deleteHandler(index)}
             />
