@@ -76,7 +76,15 @@ const Player = (props) => {
             padding: "20px",
           }}
         >
-
+          <Button
+            variant="contained"
+            size="small"
+            onClick={props.viewPlayer}
+            sx={{ borderRadius: 5, textTransform: "none" }}
+          >
+            View
+          </Button>
+          
           <Button
             variant="contained"
             size="small"
