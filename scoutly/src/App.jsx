@@ -9,10 +9,23 @@ import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
 import Header from "./components/SiteHeader";
 import { Container, Typography } from "@mui/material";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
 import './App.css';
+
+const theme = createTheme({
+   palette: {
+    primary: {
+      main: "#2e7d32",
+    },
+    secondary: {
+      main: "#ff6f00",
+    },
+  },
+})
 
 const App = () => {
   return (
+    <ThemeProvider theme={theme}>
     <BrowserRouter>
       <AuthContextProvider>
         <Header>
@@ -48,6 +61,7 @@ const App = () => {
         </Routes>
       </AuthContextProvider>
     </BrowserRouter>
+    </ThemeProvider>
   );
 };
 

@@ -72,7 +72,8 @@ const Player = (props) => {
 
         <CardActions
           sx={{
-            justifyContent: "space-between",
+            justifyContent: "center",
+            gap: 1,
             padding: "20px",
           }}
         >
