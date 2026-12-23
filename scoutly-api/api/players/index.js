@@ -40,7 +40,7 @@ router.put('/:id', async (req, res) => {
     const result = await Player.updateOne({
         _id: req.params.id,
         userId: req.user._id
-    }, req.body);
+    }, req.body, { runValidators: true });
     if (result.matchedCount) {
         res.status(200).json({ code:200, msg: 'Player Updated Successfully' });
     } else {
